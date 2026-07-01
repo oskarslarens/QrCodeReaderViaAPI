@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Koda Veidotājs</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>QR Koda Veidotājs</h1>
+      <p class="subtitle">Izveido QR kodu, izmantojot ārēju API</p>
+    </header>
+
+    <section class="form">
+      <label for="dataInput">Teksts vai URL</label>
+      <textarea id="dataInput" rows="3" placeholder="Ievadiet tekstu, saiti, e-pastu utt."></textarea>
+
+      <label for="sizeSelect">Izmērs</label>
+      <select id="sizeSelect">
+        <option value="150">150x150</option>
+        <option value="250" selected>250x250</option>
+        <option value="350">350x350</option>
+        <option value="500">500x500</option>
+      </select>
+
+      <button id="generateBtn" class="primary-btn">Ģenerēt QR kodu</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <h2>Rezultāts</h2>
+      <div id="resultLoading" class="loading" hidden>Ģenerē...</div>
+      <div id="resultContent" hidden>
+        <img id="qrImage" class="preview" alt="Ģenerētais QR kods" />
+        <a id="downloadBtn" class="secondary-btn" download="qr-code.png">Lejupielādēt</a>
+      </div>
+      <div id="resultError" class="error" hidden></div>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
